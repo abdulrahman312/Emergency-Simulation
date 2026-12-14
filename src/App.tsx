@@ -13,6 +13,7 @@ import { CampusGallerySection } from './components/CampusGallerySection';
 import { EvacuationPlanSection } from './components/EvacuationPlanSection';
 import { BreathingAndSafetySection } from './components/BreathingAndSafetySection';
 import { EmergencySimulationModal } from './components/EmergencySimulationModal';
+import { HomeAwarenessSimulationModal } from './components/HomeAwarenessSimulationModal';
 import { Language } from './utils/simulationLogic';
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
     }
     return false;
   });
+  const [isHomeAwarenessActive, setIsHomeAwarenessActive] = useState<boolean>(false);
 
   // Dynamically update document direction and language attribute
   useEffect(() => {
@@ -52,12 +54,14 @@ export default function App() {
         lang={lang}
         onToggleLanguage={handleToggleLanguage}
         onTriggerSimulation={() => setIsSimulationActive(true)}
+        onTriggerHomeAwareness={() => setIsHomeAwarenessActive(true)}
       />
 
       <main className="flex-1">
         <HeroSection
           lang={lang}
           onTriggerSimulation={() => setIsSimulationActive(true)}
+          onTriggerHomeAwareness={() => setIsHomeAwarenessActive(true)}
         />
 
         <MinistryVideoSection lang={lang} />
@@ -124,12 +128,21 @@ export default function App() {
         </div>
       </footer>
 
-      {/* MODE 2: Full-Screen Interactive Emergency Simulation Overlay */}
+      {/* MODE 2: Full-Screen Interactive School Emergency Simulation Overlay */}
       {isSimulationActive && (
         <EmergencySimulationModal
           lang={lang}
           onToggleLanguage={handleToggleLanguage}
           onCloseSimulation={() => setIsSimulationActive(false)}
+        />
+      )}
+
+      {/* MODE 3: Full-Screen Interactive Home & Outdoors 5-Stage Awareness Simulation */}
+      {isHomeAwarenessActive && (
+        <HomeAwarenessSimulationModal
+          lang={lang}
+          onToggleLanguage={handleToggleLanguage}
+          onCloseSimulation={() => setIsHomeAwarenessActive(false)}
         />
       )}
     </div>

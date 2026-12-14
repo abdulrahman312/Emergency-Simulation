@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
-import { Siren, Globe, Menu, X } from 'lucide-react';
+import { Siren, Globe, Menu, X, Home } from 'lucide-react';
 import { Language } from '../utils/simulationLogic';
 
 interface HeaderProps {
   lang: Language;
   onToggleLanguage: () => void;
   onTriggerSimulation: () => void;
+  onTriggerHomeAwareness: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
   onToggleLanguage,
   onTriggerSimulation,
+  onTriggerHomeAwareness,
 }) => {
   const isAr = lang === 'ar';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -71,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Center Zone: Concise Single-Line Section Links */}
         <nav
           aria-label={isAr ? 'التنقل الرئيسي' : 'Primary Navigation'}
-          className="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-600 shrink-0"
+          className="hidden xl:flex items-center gap-3.5 text-xs font-bold text-slate-600 shrink-0"
         >
           {navItems.map((item) => (
             <a
@@ -84,27 +86,44 @@ export const Header: React.FC<HeaderProps> = ({
           ))}
         </nav>
 
-        {/* Right / End Zone: Language Switcher + Quick Simulation Trigger + Mobile Menu Button */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* Right / End Zone: Language Switcher + School Drill + Home & Outdoors + Mobile Menu Button */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleLanguage}
             aria-label={isAr ? 'Switch language to English' : 'تغيير اللغة إلى العربية'}
-            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-[11px] sm:text-xs font-bold text-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5 text-[#0D9488] hidden sm:inline" aria-hidden="true" />
-            <span>{isAr ? '🌐 English' : '🌐 العربية'}</span>
+            <span>{isAr ? 'English' : 'العربية'}</span>
           </button>
 
           <button
             type="button"
             onClick={onTriggerSimulation}
-            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[#EF4444] hover:bg-[#DC2626] text-white text-[11px] sm:text-xs font-extrabold shadow-md shadow-red-500/20 border border-red-500 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            data-testid="nav-school-drill-btn"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#EF4444] hover:bg-[#DC2626] text-white text-[11px] sm:text-xs font-extrabold shadow-md shadow-red-500/20 border border-red-500 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Siren className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" aria-hidden="true" />
-            <span className="sm:hidden">{isAr ? '🚨 محاكاة' : '🚨 Simulate'}</span>
+            <span className="sm:hidden">{isAr ? 'المدرسة' : 'School'}</span>
             <span className="hidden sm:inline">
-              {isAr ? '🚨 محاكاة الطوارئ' : '🚨 Simulate Emergency'}
+              {isAr ? 'تدريب المدرسة' : 'School Drill'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onTriggerHomeAwareness}
+            data-testid="nav-home-awareness-btn"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-white text-[11px] sm:text-xs font-extrabold shadow-md shadow-teal-700/20 border border-[#0D9488]/60 hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            style={{
+              background: 'linear-gradient(135deg, #0F4C81 0%, #0D9488 100%)',
+            }}
+          >
+            <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" aria-hidden="true" />
+            <span className="sm:hidden">{isAr ? 'المنزل' : 'Home'}</span>
+            <span className="hidden sm:inline">
+              {isAr ? 'المنزل والخارج' : 'Home & Outdoors'}
             </span>
           </button>
 

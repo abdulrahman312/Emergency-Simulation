@@ -7,17 +7,20 @@ import {
   ArrowLeft,
   CheckCircle2,
   Clock,
+  Shield,
 } from 'lucide-react';
 import { Language } from '../utils/simulationLogic';
 
 interface HeroSectionProps {
   lang: Language;
   onTriggerSimulation: () => void;
+  onTriggerHomeAwareness: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   lang,
   onTriggerSimulation,
+  onTriggerHomeAwareness,
 }) => {
   const isAr = lang === 'ar';
 
@@ -95,31 +98,59 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 : 'Interactive classroom readiness platform designed for live lessons to educate students on Early Warning Alert procedures, Internal Shelter-in-Place, and orderly External Evacuation to designated MEIS AlMuruj Assembly Points.'}
             </p>
 
-            {/* Primary Simulation CTA + Quick Action Buttons */}
-            <div className="space-y-3.5 pt-1">
-              <div className="relative inline-block w-full sm:w-auto">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#EF4444]/55 animate-radar-ring"
-                />
+            {/* Primary Simulation CTAs + Quick Action Buttons */}
+            <div className="space-y-4 pt-1">
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="relative inline-flex w-full sm:w-auto">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#EF4444]/55 animate-radar-ring"
+                  />
+                  <button
+                    type="button"
+                    onClick={onTriggerSimulation}
+                    data-testid="hero-primary-simulate-btn"
+                    className="relative w-full sm:w-auto min-h-[54px] inline-flex items-center justify-between gap-3 pl-5 pr-2.5 py-2.5 rounded-full font-display text-sm sm:text-base font-extrabold text-white shadow-xl shadow-red-500/25 border border-red-400 transition-transform active:scale-[0.99] hover:brightness-105 cursor-pointer whitespace-nowrap"
+                    style={{
+                      background: 'linear-gradient(135deg, #EF4444 0%, #F97316 55%, #F59E0B 100%)',
+                    }}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Siren className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+                      <span>
+                        {isAr
+                          ? 'محاكاة الطوارئ في المدرسة'
+                          : 'SCHOOL EMERGENCY DRILL'}
+                      </span>
+                    </span>
+                    <span className="w-8 h-8 rounded-full bg-white text-[#EF4444] flex items-center justify-center shrink-0 shadow-xs">
+                      {isAr ? (
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                      ) : (
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+                </div>
+
                 <button
                   type="button"
-                  onClick={onTriggerSimulation}
-                  data-testid="hero-primary-simulate-btn"
-                  className="relative w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3.5 pl-5 pr-2.5 py-3 rounded-full font-display text-sm sm:text-base font-extrabold text-white shadow-xl shadow-red-500/25 border border-red-400 transition-transform active:scale-[0.99] hover:brightness-105 cursor-pointer"
+                  onClick={onTriggerHomeAwareness}
+                  data-testid="hero-home-awareness-btn"
+                  className="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-between gap-3 pl-5 pr-2.5 py-2.5 rounded-full font-display text-sm sm:text-base font-extrabold text-white shadow-xl shadow-teal-700/20 border border-[#0D9488]/60 transition-transform active:scale-[0.99] hover:brightness-110 cursor-pointer whitespace-nowrap"
                   style={{
-                    background: 'linear-gradient(135deg, #EF4444 0%, #F97316 55%, #F59E0B 100%)',
+                    background: 'linear-gradient(135deg, #0F4C81 0%, #0D9488 100%)',
                   }}
                 >
                   <span className="flex items-center gap-2.5">
-                    <Siren className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+                    <Shield className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
                     <span>
                       {isAr
-                        ? '🚨 بدء محاكاة إنذار الطوارئ الآن'
-                        : '🚨 SIMULATE EMERGENCY ALERT NOW'}
+                        ? 'التوعية في المنزل والخارج'
+                        : 'HOME & OUTDOORS AWARENESS'}
                     </span>
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-white text-[#EF4444] flex items-center justify-center shrink-0 shadow-xs">
+                  <span className="w-8 h-8 rounded-full bg-white text-[#0F4C81] flex items-center justify-center shrink-0 shadow-xs">
                     {isAr ? (
                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     ) : (
@@ -129,10 +160,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3.5">
                 <a
                   href="#moe-video"
-                  className="inline-flex items-center gap-3 pl-5 pr-2.5 py-2.5 rounded-full bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold shadow-md shadow-teal-600/20 transition-all whitespace-nowrap shrink-0"
+                  className="min-h-[48px] inline-flex items-center gap-3 pl-5 pr-2.5 py-2 rounded-full bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold shadow-md shadow-teal-600/20 transition-all whitespace-nowrap shrink-0"
                 >
                   <span>{isAr ? 'مشاهدة فيديو وزارة التعليم' : 'Watch Official MoE Video'}</span>
                   <span className="w-8 h-8 rounded-full bg-white text-[#0D9488] flex items-center justify-center shrink-0">
@@ -146,7 +177,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 <a
                   href="#evacuation-plan"
-                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-sm font-bold text-slate-800 shadow-sm transition-all whitespace-nowrap shrink-0"
+                  className="min-h-[48px] inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/95 hover:bg-white border border-slate-200/90 text-sm font-bold text-slate-800 shadow-sm transition-all whitespace-nowrap shrink-0"
                 >
                   <MapPin className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
                   <span>{isAr ? 'مواقع الإخلاء' : 'Evacuation Location'}</span>
@@ -265,30 +296,59 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   : 'Opens full-screen drill mode with campus siren loop video, teacher voiceover volume controls, 04:00 countdown timer, and 5-stage step-by-step interactive check-in.'}
               </p>
 
-              {/* Giant Pulsing CTA Button with Red/Amber Alert Colors */}
-              <div className="relative my-1">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-1.5 rounded-2xl border-2 border-[#EF4444]/55 animate-radar-ring"
-                />
+              {/* Giant Pulsing CTA Buttons with Uniform Sizing & Clean Gap */}
+              <div className="flex flex-col gap-4 pt-1">
+                <div className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-1 rounded-2xl border-2 border-[#EF4444]/55 animate-radar-ring"
+                  />
+                  <button
+                    type="button"
+                    onClick={onTriggerSimulation}
+                    data-testid="hero-simulate-btn"
+                    className="relative w-full min-h-[58px] py-3.5 px-5 rounded-2xl font-display text-sm sm:text-base font-extrabold text-white shadow-xl shadow-red-500/25 border border-red-400 transition-transform active:scale-[0.99] hover:brightness-105 flex items-center justify-between gap-3 cursor-pointer"
+                    style={{
+                      background: 'linear-gradient(135deg, #EF4444 0%, #F97316 55%, #F59E0B 100%)',
+                    }}
+                  >
+                    <span className="flex items-center gap-2.5 truncate">
+                      <Siren className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+                      <span className="truncate">
+                        {isAr
+                          ? 'محاكاة الطوارئ في المدرسة'
+                          : 'SCHOOL EMERGENCY DRILL'}
+                      </span>
+                    </span>
+                    <span className="w-8 h-8 rounded-full bg-white text-[#EF4444] flex items-center justify-center shrink-0 shadow-xs">
+                      {isAr ? (
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                      ) : (
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+                </div>
+
+                {/* Secondary CTA for Home & Outdoors Awareness (Matched Size & Layout) */}
                 <button
                   type="button"
-                  onClick={onTriggerSimulation}
-                  data-testid="hero-simulate-btn"
-                  className="relative w-full py-4 px-5 rounded-2xl font-display text-sm sm:text-base font-extrabold text-white shadow-xl shadow-red-500/25 border border-red-400 transition-transform active:scale-[0.99] hover:brightness-105 flex items-center justify-between gap-3 cursor-pointer"
+                  onClick={onTriggerHomeAwareness}
+                  data-testid="command-deck-home-awareness-btn"
+                  className="w-full min-h-[58px] py-3.5 px-5 rounded-2xl font-display text-sm sm:text-base font-extrabold text-white shadow-lg shadow-teal-700/20 border border-[#0D9488]/60 transition-transform active:scale-[0.99] hover:brightness-110 flex items-center justify-between gap-3 cursor-pointer"
                   style={{
-                    background: 'linear-gradient(135deg, #EF4444 0%, #F97316 55%, #F59E0B 100%)',
+                    background: 'linear-gradient(135deg, #0F4C81 0%, #0D9488 100%)',
                   }}
                 >
                   <span className="flex items-center gap-2.5 truncate">
-                    <Siren className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
+                    <Shield className="w-5 h-5 text-white shrink-0" aria-hidden="true" />
                     <span className="truncate">
                       {isAr
-                        ? '🚨 بدء محاكاة إنذار الطوارئ الآن'
-                        : '🚨 SIMULATE EMERGENCY ALERT NOW'}
+                        ? 'بدء التوعية للمنزل والخارج'
+                        : 'LAUNCH HOME & OUTDOORS AWARENESS'}
                     </span>
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-white text-[#EF4444] flex items-center justify-center shrink-0 shadow-xs">
+                  <span className="w-8 h-8 rounded-full bg-white text-[#0F4C81] flex items-center justify-center shrink-0 shadow-xs">
                     {isAr ? (
                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     ) : (
